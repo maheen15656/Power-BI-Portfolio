@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maheen Fatima — Power BI & AI/ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F172A;
+    --panel:#141F38;
+    --panel-2:#1B2A4A;
+    --text:#F1F5F9;
+    --muted:#8B99B3;
+    --teal:#22D3B8;
+    --amber:#F5A623;
+    --line:rgba(241,245,249,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,23,42,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; height:64px;}
+  nav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.05rem;}
+  nav .brand span{color:var(--teal);}
+  nav ul{display:flex; gap:28px; list-style:none;}
+  nav ul li a{font-size:0.9rem; color:var(--muted); transition:color .2s;}
+  nav ul li a:hover{color:var(--text);}
+
+  /* HERO */
+  header.hero{padding:88px 0 56px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal);
+    background:rgba(34,211,184,0.08); border:1px solid rgba(34,211,184,0.25);
+    padding:5px 12px; border-radius:20px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal);}
+  h1.title{font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.08; max-width:760px;}
+  h1.title .accent{color:var(--teal);}
+  .subtitle{margin-top:18px; font-size:1.08rem; color:var(--muted); max-width:600px;}
+  .hero-actions{margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    padding:11px 22px; border-radius:8px; font-size:0.92rem; font-weight:500;
+    transition:transform .15s, background .15s;
+  }
+  .btn-primary{background:var(--teal); color:var(--ink); font-weight:600;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* KPI STRIP — styled like actual dashboard KPI cards */
+  .kpi-strip{
+    margin-top:48px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .kpi{background:var(--panel); padding:20px 18px;}
+  .kpi .val{font-family:'JetBrains Mono',monospace; font-size:1.6rem; font-weight:500; color:var(--teal);}
+  .kpi .lbl{font-size:0.78rem; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* SECTIONS */
+  section{padding:72px 0;}
+  section.alt{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .section-head{margin-bottom:40px;}
+  .section-tag{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--amber); text-transform:uppercase; letter-spacing:0.06em;}
+  .section-head h2{font-size:1.9rem; margin-top:8px;}
+
+  /* PROJECT CARDS */
+  .projects{display:flex; flex-direction:column; gap:24px;}
+  .project-card{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:0;
+    background:var(--panel-2); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  }
+  .project-card .shot{
+    background:linear-gradient(135deg, rgba(34,211,184,0.12), rgba(245,166,35,0.08));
+    display:flex; align-items:center; justify-content:center; min-height:220px;
+    border-right:1px solid var(--line); position:relative;
+  }
+  .project-card .shot img{width:100%; height:100%; object-fit:cover; display:block;}
+  .shot-placeholder{
+    text-align:center; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:0.8rem; padding:20px;
+  }
+  .shot-placeholder .icon{font-size:1.8rem; margin-bottom:10px;}
+  .project-body{padding:28px 30px;}
+  .project-body h3{font-size:1.25rem; margin-bottom:10px;}
+  .project-body p{color:var(--muted); font-size:0.92rem; margin-bottom:16px;}
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--teal);
+    border:1px solid rgba(34,211,184,0.3); background:rgba(34,211,184,0.06);
+    padding:3px 9px; border-radius:5px;
+  }
+  .impact{
+    font-size:0.85rem; color:var(--amber); font-family:'JetBrains Mono',monospace;
+    border-left:2px solid var(--amber); padding-left:10px; margin-top:14px;
+  }
+
+  /* GALLERY PROJECT CARD — for multi-screenshot projects */
+  .project-card.gallery{display:block;}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border-bottom:1px solid var(--line);
+  }
+  .gallery-grid a{display:block; background:var(--ink); overflow:hidden;}
+  .gallery-grid img{
+    width:100%; height:160px; object-fit:cover; object-position:top;
+    display:block; transition:transform .25s;
+  }
+  .gallery-grid a:hover img{transform:scale(1.05);}
+  @media (max-width:760px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width:760px){
+    .project-card{grid-template-columns:1fr;}
+    .kpi-strip{grid-template-columns:repeat(2,1fr);}
+    nav ul{display:none;}
+  }
+
+  /* SKILLS */
+  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+  .skill-group h4{font-size:0.85rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px; font-family:'JetBrains Mono',monospace;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    background:var(--panel); border:1px solid var(--line); padding:6px 13px; border-radius:20px; font-size:0.85rem;
+  }
+  @media (max-width:760px){.skill-groups{grid-template-columns:1fr;}}
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:14px;
+    padding:44px; text-align:center;
+  }
+  .contact-box h2{font-size:1.7rem; margin-bottom:12px;}
+  .contact-box p{color:var(--muted); margin-bottom:26px;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+  footer{padding:32px 0; text-align:center; color:var(--muted); font-size:0.82rem; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Maheen<span>.</span>Fatima</div>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open to remote roles</div>
+    <h1 class="title">Turning raw data into <span class="accent">dashboards people actually use.</span></h1>
+    <p class="subtitle">Power BI Developer & Dynamics 365 F&O Technical Consultant with an MS in Artificial Intelligence — building reporting systems and exploring AI/ML applications.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#" class="btn btn-ghost">Download Resume (PDF)</a>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="val">4+</div><div class="lbl">Years Experience</div></div>
+      <div class="kpi"><div class="val">MS</div><div class="lbl">AI, NED University</div></div>
+      <div class="kpi"><div class="val">PL-300</div><div class="lbl">MS Certified</div></div>
+      <div class="kpi"><div class="val">D365 F&O</div><div class="lbl">Technical Consultant</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">// Selected Work</div>
+      <h2>Power BI Projects</h2>
+    </div>
+
+    <div class="projects">
+
+      <!-- PROJECT 1 — Financial Reporting Suite (gallery style, 4 screenshots) -->
+      <div class="project-card gallery">
+        <div class="gallery-grid">
+          <a href="assets/projects/financial-report-01-balance-sheet.png" target="_blank">
+            <img src="assets/projects/financial-report-01-balance-sheet.png" alt="Balance sheet report page">
+          </a>
+          <a href="assets/projects/financial-report-02-profit-loss.png" target="_blank">
+            <img src="assets/projects/financial-report-02-profit-loss.png" alt="Profit and loss report page">
+          </a>
+          <a href="assets/projects/financial-report-03-ratios.png" target="_blank">
+            <img src="assets/projects/financial-report-03-ratios.png" alt="Financial ratios report page">
+          </a>
+          <a href="assets/projects/financial-report-04-status.png" target="_blank">
+            <img src="assets/projects/financial-report-04-status.png" alt="Financial status report page">
+          </a>
+        </div>
+        <div class="project-body">
+          <h3>Multi-Company Financial Reporting Suite</h3>
+          <p>A 4-page Power BI reporting suite for a manufacturing company with multiple subsidiaries — balance sheet, profit &amp; loss, financial ratios, and a financial status overview, all filterable by company, year, and month with drill-through detail. Company name and figures in these screenshots are anonymized for public sharing.</p>
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">Drill-Through</span>
+            <span class="tag">Financial Reporting</span>
+          </div>
+          <div class="impact">↳ Replaced manual multi-entity financial consolidation with a single live, filterable report</div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card">
+        <div class="shot">
+          <div class="shot-placeholder">
+            <div class="icon">▦</div>
+            Replace with screenshot<br>assets/projects/project2-overview.png
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>D365 F&O Finance Reporting Suite</h3>
+          <p>Designed a set of financial reports integrated directly with Dynamics 365 Finance & Operations for real-time budget vs. actuals tracking.</p>
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">D365 F&O</span>
+            <span class="tag">Data Modeling</span>
+          </div>
+          <div class="impact">↳ Gave finance team drill-through visibility into cost centers</div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card">
+        <div class="shot">
+          <div class="shot-placeholder">
+            <div class="icon">▦</div>
+            Replace with screenshot<br>assets/projects/project3-overview.png
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Operations KPI Dashboard</h3>
+          <p>End-to-end dashboard tracking operational KPIs across departments, with role-level security so each team only sees relevant data.</p>
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">Row-Level Security</span>
+            <span class="tag">DAX</span>
+          </div>
+          <div class="impact">↳ Consolidated 5 separate spreadsheets into one governed source of truth</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">// Toolkit</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>BI & Data</h4>
+        <div class="pill-row">
+          <span class="pill">Power BI</span>
+          <span class="pill">DAX</span>
+          <span class="pill">Power Query (M)</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Data Modeling</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Enterprise Systems</h4>
+        <div class="pill-row">
+          <span class="pill">Dynamics 365 F&O</span>
+          <span class="pill">X++</span>
+          <span class="pill">Data Entities</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>AI / ML</h4>
+        <div class="pill-row">
+          <span class="pill">Python</span>
+          <span class="pill">Machine Learning</span>
+          <span class="pill">Data Analysis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Certifications</h4>
+        <div class="pill-row">
+          <span class="pill">Microsoft Certified: Power BI Data Analyst</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's talk data.</h2>
+      <p>Open to remote Power BI Developer and AI/ML roles — reach out directly.</p>
+      <div class="contact-links">
+        <a href="mailto:youremail@example.com" class="btn btn-primary">Email Me</a>
+        <a href="https://linkedin.com/in/yourprofile" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/yourusername" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Maheen Fatima — Built with GitHub Pages</div>
+</footer>
+
+</body>
+</html>
